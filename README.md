@@ -38,3 +38,36 @@ node tools/nakit-akisi-excel-dogrula.mjs  # nakit akışı şablonunun hesaplar�
 ```
 
 Gizlilik/Koşullar metinleri uygulamadaki `constants/texts.js` ile aynı anlamda tutulur.
+
+## Kanal ölçümü (30 Kas 2026)
+
+Amaç: kurulumun hangi kanaldan geldiğini görmek. İki parça, ikisi de ücretsiz ve çerezsiz:
+
+1. **Ziyaret sayacı — Vercel Web Analytics (ücretsiz katman).** 7 sayfanın `<head>`'inde
+   `/_vercel/insights/script.js`. Sayaç, Vercel'de projede **Analytics → Enable** yapılınca çalışır
+   (yapılana kadar betik 404 verir, sayfaya etkisi yok). Panel ziyaretçi, sayfa, ülke, gelinen site ve
+   `utm_source` / `utm_campaign` kırılımı verir.
+2. **Kanal etiketi taşıyıcı — `assets/kanal.js`.** Siteye `?utm_source=<kanal>` ile gelen ziyaretçinin
+   kanalı mağaza düğmelerine eklenir (sekme boyunca hatırlanır, araç sayfalarında da geçerli):
+   - App Store `ct=anasayfa-ust` → `ct=<kanal>-anasayfa-ust` (App Analytics → Kampanyalar)
+   - Google Play `utm_source=appfoy` → `utm_source=<kanal>&utm_medium=appfoy` (Play Console → Edinme)
+   Etiketsiz ziyaretçide hiçbir bağlantı değişmez.
+
+### Paylaşılan bağlantı düzeni
+
+Dışarıda paylaşılan her site bağlantısı etiketli olur. Kanal adı küçük harf, Türkçe karaktersiz, tireli
+(en çok 20 karakter); `utm_campaign` yerini söyler.
+
+| Nerede | Bağlantı |
+|---|---|
+| X profil bağlantısı | `https://appfoy.com/?utm_source=x&utm_campaign=bio` |
+| X gönderisi | `https://appfoy.com/?utm_source=x&utm_campaign=gonderi` |
+| YouTube kanal/video açıklaması | `https://appfoy.com/?utm_source=youtube&utm_campaign=aciklama` |
+| Instagram profil bağlantısı | `https://appfoy.com/?utm_source=instagram&utm_campaign=bio` |
+| TikTok profil bağlantısı | `https://appfoy.com/?utm_source=tiktok&utm_campaign=bio` |
+| Reddit / forum yazısı | `https://appfoy.com/portfoy-takip-excel?utm_source=reddit&utm_campaign=<konu>` |
+| E-posta | `https://appfoy.com/?utm_source=eposta&utm_campaign=<konu>` |
+
+Doğrudan mağaza bağlantısı paylaşılıyorsa (sitesiz) eski düzen sürer: App Store `ct=<kanal>`,
+Play `referrer=utm_source%3D<kanal>`. Sitedeki mağaza düğmelerinin kendi `ct` / `utm_campaign`
+değerleri (`anasayfa-ust`, `excel` …) değişmez.
