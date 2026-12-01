@@ -39,7 +39,7 @@
 </div></nav>
 <main class="legal"><div class="wrap">
   <h1>Gizlilik Politikası</h1>
-  <div class="updated">Son Güncelleme: 20 Kasım 2026</div>
+  <div class="updated">Son Güncelleme: 1 Aralık 2026</div>
   <h2>1. Genel Bakış</h2>
   <p>FÖY — Finansal Özgürlük Yolculuğu uygulaması, "Privacy by Design" ilkesiyle geliştirilmiştir. Kullanıcı mahremiyeti en yüksek önceliktir. Bu politika, uygulamanın <strong>fiilen ne topladığını ve neyi toplamadığını</strong> eksiksiz açıklar.</p>
 
@@ -47,26 +47,31 @@
   <p>Uygulama tarafından <strong>hiçbir koşulda toplanmayan</strong> veriler:</p>
   <ul>
     <li>Ad, soyad, TC Kimlik No</li>
-    <li>E-posta adresi veya telefon numarası</li>
+    <li>E-posta adresi veya telefon numarası (destek için bize kendiniz yazmadığınız sürece; bkz. bölüm 3)</li>
     <li>Banka hesabı veya kredi kartı bilgisi</li>
     <li>Konum (GPS) bilgisi, rehber veya kamera erişimi</li>
     <li><strong>Portföyünüzün içeriği:</strong> hangi varlıklara sahip olduğunuz, miktarları, maliyetleri, toplam değeriniz, kâr/zararınız, gelir ve gider kayıtlarınız</li>
   </ul>
-  <p>Uygulamanın hesap sistemi yoktur; kayıt olmaz, giriş yapmazsınız. Portföy verileri yalnızca kendi cihazınızda (yerel depolama) saklanır ve isteğe bağlı olarak kendi Apple iCloud hesabınızda yedeklenebilir. <strong>Bu finansal verilere geliştirici dahil hiç kimse erişemez</strong> — cihazınızdan hiçbir sunucuya gönderilmez. Uygulamayı silmeniz ve iCloud yedeğinizin olmaması durumunda veriler kalıcı olarak yok olur.</p>
+  <p>Uygulamanın hesap sistemi yoktur; kayıt olmaz, giriş yapmazsınız. Portföy verileri yalnızca kendi cihazınızda (yerel depolama) saklanır. <strong>Bu finansal verilere geliştirici dahil hiç kimse erişemez</strong> — uygulama bu verileri hiçbir sunucuya göndermez.</p>
+  <p><strong>Yedek dosyası.</strong> Uygulamadaki yedekleme, verilerinizi <strong>şifrelenmemiş</strong> bir dosya olarak hazırlar ve telefonunuzun paylaşım menüsünü açar. Dosyanın nereye gönderileceğini (ör. iCloud Drive, Google Drive, e-posta veya bir mesajlaşma uygulaması) siz seçersiniz; dosya bundan sonra seçtiğiniz yerin kurallarına tabidir ve şifresiz olduğu için dosyayı açabilen herkes içeriğini görebilir. Geliştirici bu dosyaya erişmez.</p>
+  <p><strong>Telefonun kendi yedeklemesi.</strong> Telefonunuzda cihaz yedeklemesi açıksa (iPhone'da iCloud yedeklemesi, Android'de Google yedeklemesi), uygulama verileri işletim sisteminin otomatik yedeğine dahil olabilir. Bu yedek sizin Apple veya Google hesabınızda tutulur ve geliştirici erişemez; telefonunuzun ayarlarından yönetebilirsiniz.</p>
+  <p>Uygulamayı silerseniz ve bir yedeğiniz yoksa veriler kalıcı olarak yok olur.</p>
 
   <h2>3. Toplanan Teknik Veriler</h2>
   <p>Uygulamanın çalışmasını sürdürmek ve iyileştirmek için aşağıdaki <strong>kimliksiz</strong> teknik veriler toplanır. Bu verilerin hiçbiri sizi kişi olarak tanımlamaz ve <strong>hiçbiri portföyünüzün içeriğini içermez</strong>.</p>
   <ul>
     <li><strong>Hata ve performans kayıtları — Sentry (sunucular Almanya'da).</strong> Uygulama çöktüğünde veya yavaşladığında hata izi, cihaz modeli, işletim sistemi sürümü ve uygulama sürümü kaydedilir. Amaç yalnızca hatayı bulup düzeltmektir. Kişisel veri eki açıkça kapalıdır; performans izleri her oturumdan değil, örnekleme yoluyla toplanır.</li>
-    <li><strong>Ürün kullanım olayları — PostHog (sunucular Avrupa Birliği'nde).</strong> Uygulamanın hangi noktalarında zorlandığınızı anlamak için sayılı ve adı belli olaylar kaydedilir: uygulamanın kurulması, güncellenmesi, açılması, ön plana gelmesi, arka plana alınması, tanıtım akışının tamamlanması, ilk varlığın eklenmesi, varlık ekleme ekranından çıkılması ve abonelik satın alınması. Bu olaylara <strong>uygulamanın eklediği üç bilgi</strong> eşlik eder: platform (iOS/Android), uygulama sürümü ve bölge. Bunlara ek olarak PostHog'un mobil yazılım kiti her olaya <strong>kendiliğinden</strong> şu teknik cihaz bilgilerini ekler: cihaz modeli ve üreticisi (ör. "SM-M325FV"; cihazınıza verdiğiniz ad değil), cihaz türü, işletim sistemi adı ve sürümü, ekran boyutu, cihazın dil ayarı (ör. tr-TR), saat dilimi, uygulamanın adı ve derleme numarası, cihazın emülatör olup olmadığı ve yazılım kitinin sürümü. Ayrıca analitiğin bu cihazda ilk çalıştığı tarih, uygulamanın analitik eklenmeden önce kurulup kurulmadığı ve geliştiricinin kendi test cihazlarını ayırmaya yarayan bir işaret kaydedilir. Bölge <strong>cihazınızın dil/bölge ayarından</strong> okunur; IP adresi çözümlemesi sunucu tarafında <strong>kapatılmıştır</strong> ve olay kayıtlarında IP adresi yer almaz. Cihaz kimliği uygulamanın ürettiği rastgele bir dizedir, kişisel bilgilerinizle ilişkilendirilmez. Ekran görüntüsü veya oturum kaydı (session replay) alınmaz; dokunuşların otomatik kaydı kapalıdır. Bu olayları uygulamada Hakkında ekranındaki "Kullanım verisi gönder" anahtarıyla kapatabilirsiniz; anahtar kapalıyken uygulamanın kendi kullanım olayları, kuyrukta bekleyenler dahil, gönderilmez.</li>
+    <li><strong>Ürün kullanım olayları — PostHog (sunucular Avrupa Birliği'nde).</strong> Uygulamanın hangi noktalarında zorlandığınızı anlamak için sayılı ve adı belli olaylar kaydedilir: uygulamanın kurulması, güncellenmesi, açılması, ön plana gelmesi, arka plana alınması, tanıtım akışının tamamlanması, ilk varlığın eklenmesi, varlık ekleme ekranından çıkılması, varlık ekleme ekranındaki adımlar arasında geçilmesi, hangi uygulama ekranının açıldığı ve abonelik satın alınması. Bu olaylara <strong>uygulamanın eklediği üç bilgi</strong> eşlik eder: platform (iOS/Android), uygulama sürümü ve bölge. Bunlara ek olarak PostHog'un mobil yazılım kiti her olaya <strong>kendiliğinden</strong> şu teknik cihaz bilgilerini ekler: cihaz modeli ve üreticisi (ör. "SM-M325FV"; cihazınıza verdiğiniz ad değil), cihaz türü, işletim sistemi adı ve sürümü, ekran boyutu, cihazın dil ayarı (ör. tr-TR), saat dilimi, uygulamanın adı ve derleme numarası, cihazın emülatör olup olmadığı ve yazılım kitinin sürümü. Ayrıca analitiğin bu cihazda ilk çalıştığı tarih, uygulamanın analitik eklenmeden önce kurulup kurulmadığı ve geliştiricinin kendi test cihazlarını ayırmaya yarayan bir işaret kaydedilir. Bölge <strong>cihazınızın dil/bölge ayarından</strong> okunur; IP adresi çözümlemesi sunucu tarafında <strong>kapatılmıştır</strong> ve olay kayıtlarında IP adresi yer almaz. Cihaz kimliği uygulamanın ürettiği rastgele bir dizedir, kişisel bilgilerinizle ilişkilendirilmez. Ekran görüntüsü veya oturum kaydı (session replay) alınmaz; dokunuşların otomatik kaydı kapalıdır. Bu olayları uygulamada Hakkında ekranındaki "Kullanım verisi gönder" anahtarıyla kapatabilirsiniz; anahtar kapalıyken uygulamanın kendi kullanım olayları, kuyrukta bekleyenler dahil, gönderilmez.</li>
     <li><strong>Abonelik durumu — RevenueCat.</strong> Aboneliğinizin aktif olup olmadığını doğrulamak için kullanılır ve kimliksiz (anonim) bir uygulama kullanıcı numarası ile çalışır. Ödeme bilgileriniz bu servise de, uygulamaya da ulaşmaz. Abonelikle ilgili olaylar (deneme başlangıcı ve bitişi, satın alma, yenileme, iptal, iade), olayın türü, ürün, fiyat ve para birimi, mağaza, ülke, işlem tarihleri ve mağazanın işlem numarasıyla birlikte, aynı anonim numara üzerinden RevenueCat'ten PostHog'a aktarılır. Bu aktarım kart veya ödeme bilgisi içermez; uygulama RevenueCat'e adınızı, e-postanızı veya başka bir kişisel bilginizi yazmaz.</li>
   </ul>
   <p>Bu üç servis, verileri kendi gizlilik politikaları kapsamında işler. Toplanan teknik veriler reklam amacıyla kullanılmaz, satılmaz ve üçüncü taraflarla paylaşılmaz.</p>
+  <p><strong>Destek yazışmaları.</strong> Uygulamadaki destek formunu kullanırsanız, yazdığınız mesaj ve e-posta adresiniz telefonunuzdaki e-posta uygulaması aracılığıyla destek@appfoy.com adresine gönderilir. Bu bilgiler yalnızca size cevap vermek için kullanılır.</p>
 
   <h2>4. Fiyat Veri Kaynakları</h2>
   <p>Fiyat verileri, <strong>kimliksiz sorgularla</strong> aşağıdaki servislerden çekilir. Bu sorgularda hiçbir kişisel veriniz ve portföy bilginiz yer almaz; yalnızca hangi varlığın fiyatının istendiği belirtilir:</p>
   <ul>
     <li><strong>Yahoo Finance</strong> — hisse senedi, döviz, emtia ve vadeli fiyatları</li>
+    <li><strong>İş Yatırım (isyatirim.com.tr)</strong> ve <strong>TradingView (tradingview.com)</strong> — hisse senetlerinde önceki kapanış fiyatının karşılaştırmalı doğrulanması ve Yahoo Finance'te bulunmayan bazı kâğıtların fiyatı</li>
     <li><strong>Binance</strong> — kripto para fiyatları</li>
     <li><strong>api.gold-api.com</strong> — değerli metal spot fiyatları</li>
     <li><strong>TEFAS (tefas.gov.tr)</strong> — yatırım fonlarının geçmiş tarihli fiyatları</li>
@@ -79,7 +84,7 @@
   <p>Abonelik ve ödeme işlemleri tamamen <strong>Apple App Store</strong> veya <strong>Google Play</strong> altyapısı üzerinden yürütülür. Kart ve ödeme bilgileriniz uygulama tarafından görülmez, işlenmez veya saklanmaz.</p>
 
   <h2>6. Veri Silme</h2>
-  <p>Uygulamayı sildiğinizde cihazdaki tüm yerel veriler kalıcı olarak silinir. Kendi iCloud hesabınıza aldığınız bir yedek varsa o yedek bu işlemle silinmez; iCloud ayarlarınızdan ayrıca silebilirsiniz.</p>
+  <p>Uygulamayı sildiğinizde cihazdaki tüm yerel veriler kalıcı olarak silinir. Dışa aktardığınız yedek dosyaları ve telefonunuzun kendi yedekleri (iCloud veya Google) bu işlemle silinmez; onları bulundukları yerden ayrıca silebilirsiniz.</p>
 
   <h2>7. Çocukların Gizliliği</h2>
   <p>FÖY 18 yaşından küçük kullanıcılar için tasarlanmamıştır.</p>
@@ -89,6 +94,7 @@
 
   <h2>9. İletişim</h2>
   <p>Gizlilik politikasına ilişkin sorularınız için: <a href="mailto:destek@appfoy.com">destek@appfoy.com</a></p>
+  <p><a href="/privacy.html" hreflang="en">English</a></p>
 </div></main>
 <footer><div class="wrap">
   <div class="foot-links">
