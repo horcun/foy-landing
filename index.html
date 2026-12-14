@@ -17,6 +17,9 @@
 <meta name="twitter:description" content="Portföy takip ve finansal özgürlük uygulaması: tüm varlıkların tek ekranda, özgürlüğe kaç gün kaldığı %4 kuralıyla." />
 <meta name="twitter:image" content="https://appfoy.com/og.png" />
 <link rel="canonical" href="https://appfoy.com/" />
+<link rel="alternate" hreflang="tr" href="https://appfoy.com/" />
+<link rel="alternate" hreflang="en" href="https://appfoy.com/en/" />
+<link rel="alternate" hreflang="x-default" href="https://appfoy.com/" />
 <meta name="theme-color" content="#090F1E" />
 <link rel="icon" href="assets/favicon.png" />
 <script type="application/ld+json">
@@ -36,10 +39,11 @@
         "https://apps.apple.com/app/id6760929887",
         "https://play.google.com/store/apps/details?id=com.denizorcun.foy"
       ],
-      "description": "BIST hisseleri, TEFAS yatırım fonları, ABD hisseleri, kripto, altın ve döviz portföyünü tek ekranda takip eden uygulama. Gerçek alış fiyatını sen girersin; ortalama maliyet ve kâr/zarar buradan hesaplanır. Veriler yalnızca cihazında saklanır.",
+      "description": "BIST hisseleri, TEFAS yatırım fonları, ABD hisseleri, nakit, vadeli mevduat, kripto, altın ve döviz portföyünü tek ekranda takip eden uygulama. Gerçek alış fiyatını sen girersin; ortalama maliyet ve kâr/zarar buradan hesaplanır. Veriler yalnızca cihazında saklanır.",
       "featureList": [
         "BIST hisse senedi portföy takibi",
         "TEFAS yatırım fonu takibi",
+        "Vadeli mevduat takibi (faiz, stopaj, vade sonu)",
         "Ortalama maliyet ve kâr/zarar hesaplama",
         "Temettü ve bedelsiz işlem kaydı",
         "Kripto, altın, gümüş, emtia ve döviz takibi",
@@ -138,7 +142,7 @@
           "name": "Hangi varlıkları takip edebilirim?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "BIST ve ABD hisseleri, yatırım fonları (TEFAS), kripto paralar, altın, döviz ve emtia. Hepsini tek portföyde; piyasa saatlerinde güncellenen fiyat, ortalama maliyet, kâr/zarar ve günlük performansla görürsün."
+            "text": "BIST ve ABD hisseleri, yatırım fonları (TEFAS ve BES), nakit (TL, USD, EUR), vadeli mevduat, kripto paralar, altın, döviz ve emtia. Hepsini tek portföyde; piyasa saatlerinde güncellenen fiyat, ortalama maliyet, kâr/zarar ve günlük performansla görürsün. Mevduatta anaparayı, yıllık faiz oranını, vadeyi ve stopaj oranını girersin; FÖY stopajı düşüp vade sonu tutarını gösterir."
           }
         },
         {
@@ -261,6 +265,9 @@
   /* small feature grid */
   .feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px}
   .feat-grid.three{grid-template-columns:repeat(3,1fr)}
+  /* 14 Ara 2026: dar ekranda üç sütun sayfayı yana taşırıyordu. */
+  @media(max-width:900px){.feat-grid.three{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.feat-grid,.feat-grid.three{grid-template-columns:1fr}}
   .feat{padding:28px;border-radius:20px;background:var(--navy-850);border:1px solid var(--line);transition:border-color .2s,transform .2s}
   .feat:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
   .feat .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--navy-700);border:1px solid var(--line-strong);margin-bottom:16px}
@@ -335,23 +342,15 @@
   /* Ücretsiz kaynak CTA'sı — FÖY indirme CTA'sının ARDINDAN gelir ve
      bilinçli olarak ondan sakin durur: kutu içinde, h3 boyutunda başlık,
      bordo yerine hayalet buton. FÖY ana ürün, Excel ücretsiz yardımcı kaynak. */
-  /* .xls-cta bolumu KALDIRILDI (kart hero'ya tasindi); .xls-box stilleri
-     asagida duruyor cunku kart onlari kullanmaya devam ediyor. */
-  /* Hero baglamina uyarlama: kart hero'da ikincil bir blok, ayri bir bolum
-     degil. Metin AYNI; yalniz olcu ve bosluk sakinlestirildi ki H1 ve
-     magaza butonlariyla yarismasin. */
-  .hero-tools{margin-top:44px}
-  .hero-tools .xls-box{padding:28px 24px;max-width:700px}
-  .hero-tools .xls-box h3{font-size:clamp(19px,2.2vw,23px);margin:12px 0 8px}
-  .hero-tools .xls-box p{font-size:14.5px;margin-bottom:18px}
+  /* 14 Ara 2026: kart hero'dan sayfanın en sonuna (#araclar) taşındı;
+     .xls-box stilleri aynen kullanılıyor. */
+  .araclar{padding:0 0 92px}
   @media(max-width:640px){
-    .hero-tools{margin-top:32px}
-    .hero-tools .xls-box{padding:22px 18px;border-radius:16px}
-    .hero-tools .xls-box p{font-size:14px}
-    /* Dar ekranda uc hayalet buton yan yana sikisiyordu; tam genislik
-       aliyorlar, boylece dokunma hedefi de buyuyor. */
-    .hero-tools .kaynak-btns{flex-direction:column;gap:10px}
-    .hero-tools .kaynak-btns .btn{width:100%;justify-content:center}
+    .araclar{padding-bottom:64px}
+    .araclar .xls-box{padding:24px 18px;border-radius:16px}
+    /* Dar ekranda hayalet butonlar tam genişlik: dokunma hedefi büyür. */
+    .araclar .kaynak-btns{flex-direction:column;gap:10px}
+    .araclar .kaynak-btns .btn{width:100%;justify-content:center}
   }
   .xls-box{max-width:740px;margin:0 auto;text-align:center;padding:36px 28px;border-radius:20px;background:var(--navy-850);border:1px solid var(--line-strong)}
   .xls-box h3{font-size:clamp(21px,2.6vw,27px);margin:14px 0 10px}
@@ -375,13 +374,14 @@
 
 <nav>
   <div class="wrap nav-in">
-    <div class="brand"><img src="assets/icon.png" alt="FÖY" /></div>
+    <a class="brand" href="#" id="ustaDon" aria-label="FÖY — sayfanın başına dön"><img src="assets/icon.png" alt="FÖY" /></a>
     <div class="nav-links">
       <a href="#ozellikler">Özellikler</a>
       <a href="#yolculuk">Seviyeler</a>
       <a href="#tanitim-filmleri">Tanıtım</a>
       <a href="#fiyat">Fiyatlandırma</a>
       <a href="#sss">SSS</a>
+      <a href="/en/" hreflang="en" lang="en">English</a>
     </div>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="#fiyat">Fiyatlar</a>
@@ -408,27 +408,9 @@
             <div><div class="b-sub">İndir</div><div class="b-main">Google Play</div></div>
           </a>
         </div>
-        <div class="trust">BIST <span>·</span> ABD Hisseleri <span>·</span> Fonlar <span>·</span> Kripto <span>·</span> Altın <span>·</span> Döviz <span>·</span> Emtia</div>
+        <div class="trust">BIST <span>·</span> ABD Hisseleri <span>·</span> Fonlar <span>·</span> Nakit <span>·</span> Mevduat <span>·</span> Kripto <span>·</span> Altın <span>·</span> Döviz <span>·</span> Emtia</div>
       </div>
 
-      <!-- ÜCRETSİZ KAYNAKLAR — indirme butonlarinin HEMEN ALTINDA, ortali.
-           12 Eyl 2026: sayfanin en altindan BURAYA tasindi ve ust arac seridi
-           kaldirildi (serit mobilde kotu duruyordu). Kart bilinclice FÖY
-           indirme CTA'sindan SAKIN durur: hayalet buton, h3 baslik. Ana urun
-           FÖY; bunlar ucretsiz yardimci kaynaklar. -->
-      <div class="hero-tools reveal">
-    <div class="xls-box">
-          <span class="eyebrow center">Ücretsiz kaynaklar</span>
-          <h3>Dört Ücretsiz Araç</h3>
-          <p>Dördü de ücretsiz, dördü de kayıt ve e-posta istemiyor. <b>Excel şablonu</b> maliyet, kâr/zarar ve portföy dağılımını kendisi hesaplar. <b>Özgürlük hesaplayıcısı</b> yıllık giderinden hedefini ve özgürlük yılını çıkarır. <b>Bileşik getiri hesaplayıcısı</b> katkı artışı ve enflasyon dahil yıl yıl gösterir.</p>
-          <div class="kaynak-btns">
-            <a class="btn btn-ghost" href="/portfoy-takip-excel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1 4v3h5V7H5Zm7 0v3h7V7h-7ZM5 12v3h5v-3H5Zm7 0v3h7v-3h-7ZM5 17v2h5v-2H5Zm7 0v2h7v-2h-7Z"/></svg>Portföy Takip Excel Şablonu</a>
-            <a class="btn btn-ghost" href="/nakit-akisi-takip-excel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1 4v3h5V7H5Zm7 0v3h7V7h-7ZM5 12v3h5v-3H5Zm7 0v3h7v-3h-7ZM5 17v2h5v-2H5Zm7 0v2h7v-2h-7Z"/></svg>Nakit Akışı Takip Excel Şablonu</a>
-            <a class="btn btn-ghost" href="/finansal-ozgurluk-hesaplama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 5.4-2.5 6.2a2 2 0 0 1-1.1 1.1l-6.2 2.5 2.5-6.2a2 2 0 0 1 1.1-1.1l6.2-2.5ZM12 10.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg>Finansal Özgürlük Hesaplama</a>
-            <a class="btn btn-ghost" href="/bilesik-getiri-hesaplama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18v2H3v-2Zm2-6h3v5H5v-5Zm5-4h3v9h-3v-9Zm5-5h3v14h-3V5ZM4.3 9.7 3 8.3l5.8-5.8 3.4 3.4L18 .1 21 3.1l-1.4 1.4-1.6-1.6-5.3 5.3-3.4-3.4-4 4.9Z"/></svg>Bileşik Getiri Hesaplama</a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </header>
@@ -465,7 +447,7 @@
       <div class="copy">
         <span class="eyebrow">Portföy</span>
         <h2>Tüm varlıkların, tek dağılımda.</h2>
-        <p>BIST ve ABD hisseleri, fonlar, kripto, döviz, altın ve emtia. Piyasa açıkken güncellenen fiyatlar, ortalama maliyet, kâr/zarar ve günlük performans — hepsi tek ekranda.</p>
+        <p>BIST ve ABD hisseleri, fonlar, nakit, vadeli mevduat, kripto, döviz, altın ve emtia. Piyasa açıkken güncellenen fiyatlar, ortalama maliyet, kâr/zarar ve günlük performans — hepsi tek ekranda.</p>
       </div>
       <div class="pic"><div class="device"><div class="device-screen"><img src="assets/portfoy.jpg" alt="FÖY Portföy ekranı" /></div></div></div>
     </div>
@@ -541,8 +523,23 @@
       </div>
       <div class="feat">
         <div class="ico"><svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="1.6"><path d="M11 4a5 5 0 0 0-5 5v3l-1.5 2.5h13L16 12V9a5 5 0 0 0-5-5z"/><path d="M9.4 18a1.8 1.8 0 0 0 3.2 0"/></svg></div>
-        <h3>İki tema, iki dil</h3>
-        <p>Bordo ve Lacivert temalar. Arayüz Türkçe ve İngilizce.</p>
+        <h3>Üç tema, iki dil</h3>
+        <p>Lacivert, Bordo ve Turkuaz temalar. Arayüz Türkçe ve İngilizce.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="1.6"><circle cx="11" cy="11" r="7.5"/><path d="M11 3.5v15"/><path d="M11 3.5a7.5 7.5 0 0 1 0 15" fill="var(--gold)" stroke="none"/></svg></div>
+        <h3>Renk görme ve yazı boyutu</h3>
+        <p>Protanopi, Döteranopi ve Tritanopi için renk görme ayarı; kazanç ve kayıp ▲/▼ işaretiyle de gösterilir. Yazı boyutu Normal, Büyük ya da Çok büyük.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="1.6"><path d="M4 17h14"/><path d="M6 17V9M11 17V6M16 17v-5"/><path d="M14 4h4v4"/></svg></div>
+        <h3>Temettü ve bedelsiz</h3>
+        <p>BIST ve ABD hisselerine gelen temettüyü kaydet; tutar ödeme gününün ayındaki pasif gelirine eklenir. Bedelsizde lot sayın artar, toplam maliyetin aynı kalır.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="1.6"><rect x="3.5" y="6" width="15" height="11" rx="2"/><path d="M3.5 9.5h15"/><path d="M7 13.5h3"/></svg></div>
+        <h3>Vadeli mevduat</h3>
+        <p>Anaparayı, yıllık faiz oranını, vadeyi ve stopaj oranını gir; FÖY vade sonu tutarını ve vadenin dolmasına kalan günü gösterir. İstersen vade sonunda yenilenir.</p>
       </div>
     </div>
   </div>
@@ -614,9 +611,11 @@
         <div class="pprice">29,99<small> ₺/ay</small></div>
         <div class="pnote">Esnek, taahhütsüz.</div>
         <ul>
-          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Sınırsız varlık ve işlem</li>
-          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Özgürlük geri sayımı ve seviyeler</li>
-          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Kripto, fon ve emtia kategorileri</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Nakit, Döviz, Kripto, Emtia, ABD Hisseleri ve Yatırım Fonu (TEFAS ve BES)</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Sınırsız varlık ekleme</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Enflasyon düzeltmeli özgürlük yılı</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Bileşik getiri hesaplayıcı</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Çoklu Portföy — 5 farklı portföy takibi</li>
         </ul>
       </div>
       <div class="plan feature">
@@ -625,9 +624,11 @@
         <div class="pprice">149,99<small> ₺/yıl</small></div>
         <div class="pnote">Aylığa göre yaklaşık %58 tasarruf.</div>
         <ul>
-          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Aylık paketteki her şey</li>
-          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Projeksiyon ve gelecek özellikler</li>
-          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>En iyi fiyat/yıl</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Nakit, Döviz, Kripto, Emtia, ABD Hisseleri ve Yatırım Fonu (TEFAS ve BES)</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Sınırsız varlık ekleme</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Enflasyon düzeltmeli özgürlük yılı</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Bileşik getiri hesaplayıcı</li>
+          <li><svg width="18" height="18" fill="none" stroke="var(--up)" stroke-width="2"><path d="M4 9l3.5 3.5L14 5"/></svg>Çoklu Portföy — 5 farklı portföy takibi</li>
         </ul>
       </div>
     </div>
@@ -645,7 +646,7 @@
     </div>
     <div class="faq reveal">
       <details open><summary>FÖY yatırım tavsiyesi veriyor mu?<span class="pm">+</span></summary><p>Hayır. FÖY bir kişisel portföy ve finansal özgürlük takip aracıdır. Hangi varlığı alıp satacağına dair tavsiye, garanti veya getiri vaadi sunmaz. Tüm yatırım kararları tamamen sana aittir.</p></details>
-      <details><summary>Hangi varlıkları takip edebilirim?<span class="pm">+</span></summary><p>BIST ve ABD hisseleri, yatırım fonları (TEFAS), kripto paralar, altın, döviz ve emtia. Hepsini tek portföyde; piyasa saatlerinde güncellenen fiyat, ortalama maliyet, kâr/zarar ve günlük performansla görürsün.</p></details>
+      <details><summary>Hangi varlıkları takip edebilirim?<span class="pm">+</span></summary><p>BIST ve ABD hisseleri, yatırım fonları (TEFAS ve BES), nakit (TL, USD, EUR), vadeli mevduat, kripto paralar, altın, döviz ve emtia. Hepsini tek portföyde; piyasa saatlerinde güncellenen fiyat, ortalama maliyet, kâr/zarar ve günlük performansla görürsün. Mevduatta anaparayı, yıllık faiz oranını, vadeyi ve stopaj oranını girersin; FÖY stopajı düşüp vade sonu tutarını gösterir.</p></details>
       <details><summary>Özgürlüğe kaç gün kaldığı nasıl hesaplanıyor?<span class="pm">+</span></summary><p>Yıllık giderini girersin; FÖY 4% kuralıyla hedefini (Gider × 25) belirler, aylık katkın ve portföyünün gidişatına göre hedefe kalan süreyi gün gün hesaplar. Aynı hesabı uygulamayı kurmadan denemek istersen: <a href="/finansal-ozgurluk-hesaplama">Finansal Özgürlük Hesaplama aracı</a>.</p></details>
       <details><summary>Verilerim güvende mi?<span class="pm">+</span></summary><p>Finansal verilerin — portföyün, işlemlerin, gelir ve giderlerin — yalnızca senin cihazında saklanır. Hesap oluşturma yok, bulut senkronu yok; portföyün cihazından dışarı çıkmaz. Uygulamanın çökme kayıtları ve kimliksiz kullanım istatistikleri, hangi hatayı düzelteceğimizi görmek için toplanır; bunlar portföyünün içeriğini içermez. Kullanım istatistiklerini uygulamada Hakkında ekranındaki "Kullanım verisi gönder" anahtarıyla kapatabilirsin. Ayrıntısı <a href="/gizlilik.html">Gizlilik Politikası</a>&#39;nda.</p></details>
       <details><summary>Hangi platformlarda var?<span class="pm">+</span></summary><p>FÖY hem iOS hem Android'de mevcut. App Store ve Google Play üzerinden indirebilirsin. Arayüz Türkçe ve İngilizce.</p></details>
@@ -668,6 +669,25 @@
 </section>
 
 
+<!-- ÜCRETSİZ ARAÇLAR — 14 Ara 2026 (Orçun): hero'dan sayfanın EN SONUNA
+     (son çağrının ardına, alt bilginin önüne) taşındı. Kart bilinçli olarak
+     FÖY indirme CTA'sından sakin durur: hayalet buton, h3 başlık. -->
+<section id="araclar" class="araclar">
+  <div class="wrap reveal">
+    <div class="xls-box">
+          <span class="eyebrow center">Ücretsiz kaynaklar</span>
+          <h3>Dört Ücretsiz Araç</h3>
+          <p>Dördü de ücretsiz, dördü de kayıt ve e-posta istemiyor. <b>Portföy şablonu</b> maliyet, kâr/zarar ve portföy dağılımını kendisi hesaplar. <b>Nakit akışı şablonu</b> aktif, pasif ve portföy gelirini ay ay toplar; pasif payı ve gider karşılama oranı kendiliğinden çıkar. <b>Özgürlük hesaplayıcısı</b> yıllık giderinden hedefini ve özgürlük yılını çıkarır. <b>Bileşik getiri hesaplayıcısı</b> katkı artışı ve enflasyon dahil yıl yıl gösterir.</p>
+          <div class="kaynak-btns">
+            <a class="btn btn-ghost" href="/portfoy-takip-excel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1 4v3h5V7H5Zm7 0v3h7V7h-7ZM5 12v3h5v-3H5Zm7 0v3h7v-3h-7ZM5 17v2h5v-2H5Zm7 0v2h7v-2h-7Z"/></svg>Portföy Takip Excel Şablonu</a>
+            <a class="btn btn-ghost" href="/nakit-akisi-takip-excel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1 4v3h5V7H5Zm7 0v3h7V7h-7ZM5 12v3h5v-3H5Zm7 0v3h7v-3h-7ZM5 17v2h5v-2H5Zm7 0v2h7v-2h-7Z"/></svg>Nakit Akışı Takip Excel Şablonu</a>
+            <a class="btn btn-ghost" href="/finansal-ozgurluk-hesaplama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 5.4-2.5 6.2a2 2 0 0 1-1.1 1.1l-6.2 2.5 2.5-6.2a2 2 0 0 1 1.1-1.1l6.2-2.5ZM12 10.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg>Finansal Özgürlük Hesaplama</a>
+            <a class="btn btn-ghost" href="/bilesik-getiri-hesaplama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18v2H3v-2Zm2-6h3v5H5v-5Zm5-4h3v9h-3v-9Zm5-5h3v14h-3V5ZM4.3 9.7 3 8.3l5.8-5.8 3.4 3.4L18 .1 21 3.1l-1.4 1.4-1.6-1.6-5.3 5.3-3.4-3.4-4 4.9Z"/></svg>Bileşik Getiri Hesaplama</a>
+          </div>
+        </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -681,6 +701,7 @@
         <a href="/bilesik-getiri-hesaplama">Bileşik Getiri Hesaplama</a>
         <a href="mailto:destek@appfoy.com">Destek</a>
         <a href="#sss">SSS</a>
+        <a href="/en/" hreflang="en" lang="en">English</a>
       </div>
     </div>
     <p class="disclaimer">FÖY (Finansal Özgürlük Yolculuğu) bir kişisel portföy ve finansal özgürlük takip uygulamasıdır. Yatırım danışmanlığı hizmeti sunmaz; içeriğindeki hiçbir bilgi, hesaplama veya gösterge alım-satım tavsiyesi, garanti ya da getiri vaadi niteliği taşımaz. Yatırım kararlarının sorumluluğu tamamen kullanıcıya aittir. © 2026 FÖY.</p>
@@ -693,6 +714,9 @@
   const steps=[...document.querySelectorAll('.step')];const fill=document.getElementById('fillline');
   const sio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});const n=document.querySelectorAll('.step.on').length;if(fill)fill.style.height=(n/steps.length*100)+'%';},{threshold:.5});
   steps.forEach(s=>sio.observe(s));
+  // Sol üstteki FÖY logosu: sayfanın en üstüne kaydırır (14 Ara 2026, Orçun).
+  const ustaDon=document.getElementById('ustaDon');
+  if(ustaDon)ustaDon.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});if(location.hash)history.replaceState(null,'',location.pathname+location.search);});
 </script>
 </body>
 </html>
